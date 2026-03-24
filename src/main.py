@@ -91,7 +91,7 @@ def check_tickets():
             sms_result = sms_notifier.send_ticket_alert(rcb_vs_srh)
             notification_status['notification_sent'] = True
             print(f"SMS Result: {sms_result}")
-
+        
         # Reset flag if no tickets available
         if not tickets_available:
             notification_status['notification_sent'] = False
