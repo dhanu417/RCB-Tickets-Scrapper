@@ -5,7 +5,8 @@ from blog.routes import blog_bp
 from utils.sms_notifier import SMSNotifier
 import sys
 import os
-sys.path.insert(0, '/Users/dhanu/ticket-availability-scraper')
+# Add parent directory to path to import config
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from config import Config
 import threading
 import time
@@ -66,40 +67,40 @@ def check_tickets():
             print(f"Scraper error: {scraper_error}")
             availability = []
             is_demo = True
-        
+
         # Filter for RCB vs SRH match only
         rcb_vs_srh = [
-            item for item in availability 
+            item for item in availability
             if Config.MATCH_TO_MONITOR.upper() in str(item).upper()
         ]
-        
+
         # Check if tickets are available for RCB vs SRH
         tickets_available = len(rcb_vs_srh) > 0 and any('available' in str(item).lower() for item in rcb_vs_srh)
-        
+
         # Update notification status
         notification_status['tickets_available'] = tickets_available
         notification_status['last_availability'] = rcb_vs_srh if rcb_vs_srh else availability
         notification_status['last_check'] = time.strftime('%Y-%m-%d %H:%M:%S')
-        
+
         # Send SMS notification if tickets are available and we haven't sent one yet
-            if tickets_available and not notification_status['notification_sent']:
-                print("🔔🎉 TICKETS FOUND! 🔔🎉")
-                print("📱 Sending SMS notifications to friends...")
-                import os
-                os.system('afplay /System/Library/Sounds/Glass.aiff')  # macOS bell
-                sms_result = sms_notifier.send_ticket_alert(rcb_vs_srh)
-                notification_status['notification_sent'] = True
-                print(f"SMS Result: {sms_result}")
-        
+        if tickets_available and not notification_status['notification_sent']:
+            print("🔔🎉 TICKETS FOUND! 🔔🎉")
+            print("📱 Sending SMS notifications to friends...")
+            import os
+            os.system('afplay /System/Library/Sounds/Glass.aiff')  # macOS bell
+            sms_result = sms_notifier.send_ticket_alert(rcb_vs_srh)
+            notification_status['notification_sent'] = True
+            print(f"SMS Result: {sms_result}")
+
         # Reset flag if no tickets available
         if not tickets_available:
             notification_status['notification_sent'] = False
-        
+
         if tickets_available:
             message = f"🎉 {Config.MATCH_TO_MONITOR} Tickets are now available! Check them out now!"
         else:
             message = f"❌ {Config.MATCH_TO_MONITOR} - No tickets available at the moment. Check back soon!"
-        
+
         return jsonify({
             'success': True,
             'tickets_available': tickets_available,
@@ -121,6 +122,26 @@ def check_tickets():
             'is_demo': False,
             'match': Config.MATCH_TO_MONITOR
         })
+
+@app.route('/test-notification')
+def test_notification():
+    """Test endpoint to simulate tickets becoming available"""
+    # Simulate tickets becoming available
+    test_availability = [f"{Config.MATCH_TO_MONITOR} - Tickets Available - Test Mode"]
+
+    # Update notification status to simulate unavailable first
+    notification_status['tickets_available'] = True
+    notification_status['last_availability'] = test_availability
+    notification_status['last_check'] = time.strftime('%Y-%m-%d %H:%M:%S')
+    notification_status['notification_sent'] = False  # Reset to allow notification
+
+    return jsonify({
+        'success': True,
+        'tickets_available': True,
+        'message': f'🎉 TEST MODE: {Config.MATCH_TO_MONITOR} Tickets are now available!',
+        'availability': test_availability,
+        'timestamp': notification_status['last_check']
+    })
 
 @app.route('/status')
 def status():
