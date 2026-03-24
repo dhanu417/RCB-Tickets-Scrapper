@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="blog-container">
+    <h2>📝 Blog Posts</h2>
+    <div class="blog-posts">
+        {% if posts %}
+            {% for post in posts %}
+                <article class="blog-post">
+                    <h3>{{ post.title }}</h3>
+                    <p class="content">{{ post.content }}</p>
+                    <small class="timestamp">📅 Posted on {{ post.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p class="no-posts">No blog posts yet. Check back soon!</p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .blog-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .blog-container h2 {
+        color: #667eea;
+        margin-bottom: 30px;
+        font-size: 28px;
+    }
+
+    .blog-posts {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .blog-post {
+        background: #f9f9f9;
+        padding: 20px;
+        border-left: 4px solid #667eea;
+        border-radius: 4px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .blog-post:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .blog-post h3 {
+        color: #333;
+        margin: 0 0 10px 0;
+        font-size: 22px;
+    }
+
+    .blog-post .content {
+        color: #555;
+        line-height: 1.6;
+        margin: 10px 0;
+    }
+
+    .blog-post .timestamp {
+        color: #999;
+        font-size: 13px;
+        display: block;
+        margin-top: 15px;
+    }
+
+    .no-posts {
+        text-align: center;
+        color: #999;
+        font-style: italic;
+        padding: 40px 20px;
+    }
+</style>
+{% endblock %}

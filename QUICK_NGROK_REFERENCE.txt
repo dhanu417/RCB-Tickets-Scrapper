@@ -1,0 +1,106 @@
+# 🌍 Quick Reference: ANY WiFi Setup
+
+## What You Need
+
+**One-time setup (5 minutes):**
+```bash
+cd /Users/dhanu/ticket-availability-scraper
+curl -s -O https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-darwin-amd64.zip
+unzip -q ngrok-v3-stable-darwin-amd64.zip
+rm ngrok-v3-stable-darwin-amd64.zip
+chmod +x ngrok
+```
+
+---
+
+## How to Run (Every Time)
+
+### Terminal 1 - Flask App
+```bash
+cd /Users/dhanu/ticket-availability-scraper
+./venv/bin/python src/main.py
+```
+
+Keep this running! ⬅️
+
+### Terminal 2 - ngrok
+```bash
+cd /Users/dhanu/ticket-availability-scraper
+./ngrok http 5001
+```
+
+Look for: `https://xxxx.ngrok.io`
+
+---
+
+## Share on WhatsApp
+
+```
+🎟️ RCB Ticket Tracker
+
+👉 https://[your-ngrok-url].ngrok.io
+
+✅ Works on: Mobile data, any WiFi, anywhere!
+```
+
+---
+
+## Links Available
+
+| Link | Works On |
+|------|----------|
+| http://localhost:5001 | Your computer only |
+| http://192.168.1.105:5001 | Your WiFi only |
+| https://xxxx.ngrok.io | ✅ **ANYWHERE** |
+
+---
+
+## When Tickets Release
+
+**You see in terminal:**
+```
+[2026-03-24 14:32:15] RCB vs SRH - Tickets Available: True
+📱 Sending SMS...
+```
+
+**Friends see on their phones:**
+```
+🎉 TICKETS AVAILABLE!
+RCB vs SRH - Limited Stock
+```
+
+---
+
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| "ngrok not found" | Use `./ngrok` (with dot-slash) |
+| "Connection refused" | Start Flask app first in Terminal 1 |
+| "URL doesn't work" | Check ngrok is running in Terminal 2 |
+| "Can't access from phone" | Make sure ngrok URL is being used |
+| **"authentication failed" / ERR_NGROK_4018** | **1. Free signup: https://dashboard.ngrok.com/signup**<br>**2. Token: https://dashboard.ngrok.com/get-started/your-authtoken**<br>**3. `./ngrok config add-authtoken YOUR_TOKEN`** |
+
+---
+
+## Stop & Restart
+
+**To stop:**
+- Terminal 1: `Ctrl+C` (Flask)
+- Terminal 2: `Ctrl+C` (ngrok)
+
+**Note:** ngrok URL changes each time you restart. Get new URL from Terminal 2 output.
+
+---
+
+## That's It! 🚀
+
+Once ngrok is running, you have ONE link that works:
+- ✅ Home WiFi
+- ✅ Mobile 4G/5G
+- ✅ Cafe WiFi
+- ✅ Different WiFi
+- ✅ Anywhere in world
+
+Share it on WhatsApp and everyone can access! 📱
+

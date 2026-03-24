@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Availability</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>RCB Ticket Availability</h1>
+    </header>
+    <main>
+        <section>
+            <h2>Current Ticket Availability</h2>
+            {% if tickets %}
+                <ul>
+                    {% for ticket in tickets %}
+                        <li>{{ ticket }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No tickets available at the moment.</p>
+            {% endif %}
+        </section>
+    </main>
+    <footer>
+        <p>&copy; {{ current_year }} RCB Ticketing</p>
+    </footer>
+</body>
+</html>
