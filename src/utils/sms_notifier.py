@@ -1,6 +1,8 @@
 """SMS Notification utility using Twilio"""
 import sys
-sys.path.insert(0, '/Users/dhanu/ticket-availability-scraper')
+import os
+# Add parent directory to path to import config
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
 from config import Config
 
 class SMSNotifier:
